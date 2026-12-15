@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="magic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>L'Aventure des Maths ! 🚀</title>
+  <title>L’École des maths</title>
   <meta name="description" content="Portail de jeux éducatifs de calcul mental pour les enfants de CE2." />
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
@@ -594,10 +594,103 @@
         border-radius: 10px;
       }
     }
+    /* École des maths. Les illustrations partagent une seule planche WebP. */
+    .academy, .art, .collection, .classic {display:none}
+    [data-theme="magic"] body:not(.is-playing) {
+      background:radial-gradient(ellipse at 50% 30%,#443478,transparent 65%),#151333;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    [data-theme="magic"] header, [data-theme="magic"] .level-group__header,
+    [data-theme="magic"] .card :is(.card-icon,.card-desc,.btn) {display:none}
+    [data-theme="magic"] body:not(.is-playing) .academy {
+      display:block;position:relative;width:min(100%,580px);container-type:inline-size;
+      aspect-ratio:809/546;isolation:isolate;
+      background:linear-gradient(transparent 85%,#201a4600 94%,#201a46 100%),
+        url('assets/ecole.webp') center top/100% auto no-repeat;
+      border-radius:0 0 24px 24px;
+    }
+    .mast {display:flex;align-items:center;justify-content:space-between;gap:4px;
+      position:absolute;inset:0 0 auto;height:10.4cqw;padding:0 2.4cqw;
+      background:linear-gradient(120deg,#241943,#373076,#181239);
+      box-shadow:0 0 10px #201544;color:#fff4d3}
+    .mast h1 {font:bold 6.2cqw/1 Georgia,serif;color:inherit;text-shadow:0 2px #31123e;
+      letter-spacing:-.03em;margin:0;white-space:nowrap;animation:none}
+    .star {color:#ffd27b;font-size:7cqw}
+    .loot {font:bold 4.7cqw Georgia,serif;display:flex;align-items:center;justify-content:center;
+      min-height:44px;min-width:44px;padding:0;background:none;color:#ffdf8a;border:0;cursor:pointer}
+    .loot svg {width:6.4cqw;fill:currentColor}
+    .resume {position:absolute;top:30cqw;right:0;width:50.5%;height:34cqw;padding:1.5cqw 2cqw 2cqw;
+      background:linear-gradient(145deg,#322561,#1a163b 78%);border-radius:4cqw 0 0 4cqw;
+      box-shadow:0 0 12px #291947;display:flex;align-items:center;justify-content:space-between;
+      color:#ffdc81;font:bold 3.8cqw Georgia,serif;flex-direction:column;text-align:center}
+    #adventure {font:bold 5.1cqw/1.03 Georgia,serif;color:#fff6dd;text-wrap:balance;
+      display:grid;place-items:center;flex:1}
+    #adventure.long {font-size:4.15cqw}
+    #continue {cursor:pointer;font:800 4.6cqw/1 'Fredoka One',system-ui,sans-serif;
+      color:#361043;background:linear-gradient(#fff9a6,#ffce23 60%,#ffb316);
+      width:94%;min-height:max(42px,10.8cqw);border:2px solid #fff4ad;border-radius:30px;
+      box-shadow:0 3px #be681b,0 6px 10px #110c31}
+    #continue:active {transform:translateY(2px)}
+    [data-theme="magic"] .level-group {background:none;border:0;padding:0 2.2%;margin:0 auto 18px;max-width:580px}
+    [data-theme="magic"] .collection {display:flex;align-items:center;gap:5%;color:#fff3ce;
+      font:bold clamp(24px,6.6vw,36px)/1.3 Georgia,serif;margin:2px 0 7px 2%;text-shadow:0 2px #170f30}
+    .collection:after {content:"✧  ✦  ·  ✧";font-size:.64em;letter-spacing:.35em;color:#ffdc89}
+    [data-theme="magic"] .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 2%}
+    [data-theme="magic"] .card {
+      border:1.5px solid #ffe4a3;border-radius:clamp(15px,4.7vw,25px);overflow:hidden;
+      background:linear-gradient(#ffdaa0,#fff9df 74%,#ffe4b4);padding:0;
+      box-shadow:0 3px #bc743f,0 6px 11px #0e072c99;container-type:inline-size;
+      touch-action:manipulation;transition:transform .15s}
+    [data-theme="magic"] .card:active {transform:scale(.97)}
+    [data-theme="magic"] .art {
+      display:block;width:100%;aspect-ratio:374/143;flex:none;
+      background:url('assets/ecole.webp') var(--x) var(--y)/216.31% auto no-repeat}
+    [data-theme="magic"] .card-title {margin:0;padding:1.4cqw 2cqw;display:grid;place-items:center;
+      font:400 9.5cqw/1.06 'Fredoka One',ui-rounded,system-ui,sans-serif;letter-spacing:-.02em;
+      min-height:25cqw;color:#211738;text-wrap:balance;flex:1}
+    [data-theme="magic"] .card:nth-child(n+8) .card-title {font-size:8.55cqw}
+    [data-theme="magic"] footer {padding:5px 0 18px;color:#ffe9b9;opacity:1}
+    [data-theme="magic"] .classic {display:inline-block;padding:12px;border:0;background:none;
+      font:inherit;color:#e0d9fc;cursor:pointer}
+    .academy button:focus-visible,.classic:focus-visible,[data-theme="magic"] .card:focus-visible {outline:3px solid white;outline-offset:3px}
+    #rewards {margin:auto;width:min(90%,375px);background:#29204d;border:1px solid #f1c27a;border-radius:22px;
+      color:#fff9de;padding:20px;text-align:center;font:600 17px/1.45 system-ui}
+    #rewards::backdrop {background:#100c2dbb}
+    #rewards p {margin:14px 0}
+    #rewards button {background:#ffd264;border:0;border-radius:24px;padding:11px 26px;color:#281453;font:inherit;cursor:pointer}
+    @media(min-width:850px) {
+      [data-theme="magic"] .level-group {max-width:950px}
+      [data-theme="magic"] .grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}
+      [data-theme="magic"] .collection {font-size:28px}
+    }
+    @media(max-width:359px){#adventure.long{font-size:3.85cqw}#continue{min-height:36px}}
   </style>
 </head>
 <body>
 
+  <section class="academy" aria-label="Accueil">
+    <div class="mast">
+      <span class="star" aria-hidden="true">✦</span>
+      <h1>L’École des maths</h1>
+      <button class="loot" type="button" aria-label="Mes plumes d’or" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25Q4 14 12 7L13 13L15 5Q21 1 30 2Q30 12 26 16L19 18L24 19Q18 26 7 26L26 6Z"/><path stroke="currentColor" stroke-width="2" d="M3 29L20 12"/></svg>
+        <span id="feathers">0</span>
+      </button>
+    </div>
+    <div class="resume">
+      <span id="prompt">Ton aventure</span>
+      <span id="adventure">Les Plumes de Lune</span>
+      <button type="button" id="continue">▶ Jouer</button>
+    </div>
+  </section>
+  <dialog id="rewards" aria-labelledby="prize-title">
+    <h2 id="prize-title">Mes plumes d’or</h2>
+    <p>Chaque jour, touche une commande dans un jeu pour gagner une plume. Tu peux en gagner une par jeu !</p>
+    <p id="daily"></p>
+    <p>Chaque bonne réponse dans Les Plumes de Lune te rapporte aussi une plume.</p>
+    <p id="bonus"></p>
+    <form method="dialog"><button>Compris !</button></form>
+  </dialog>
   <header>
     <div class="theme-switch">
       <span class="theme-switch__label" id="switch-label">Thème Sorcier</span>
@@ -649,6 +742,7 @@
         <span class="level-group__badge">10 jeux</span>
       </div>
 
+      <h2 class="collection">Mes 10 jeux</h2>
       <div class="grid">
         <button class="card card--1" type="button"
                 data-url="https://sims07.github.io/game-child-calcul-mental/"
@@ -656,6 +750,7 @@
                 data-icon="⚡"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Calcul Mental">
+          <span class="art" aria-hidden="true" style="--x:4.8276%;--y:34.4080%"></span>
           <div class="card-icon" aria-hidden="true">⚡</div>
           <h3 class="card-title">Calcul Mental</h3>
           <p class="card-desc">Chrono, vitesse et additions ! Deviens un monstre du calcul rapide.</p>
@@ -668,8 +763,9 @@
                 data-icon="🐍"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Math Serpent CE2">
+          <span class="art" aria-hidden="true" style="--x:94.9425%;--y:34.4080%"></span>
           <div class="card-icon" aria-hidden="true">🐍</div>
-          <h3 class="card-title">Math Serpent CE2</h3>
+          <h3 class="card-title">Math Serpent</h3>
           <p class="card-desc">Mange les bonnes réponses pour faire grandir le serpent sans te crasher !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -680,6 +776,7 @@
                 data-icon="🎯"
                 data-group="Niveau CE2"
                 aria-label="Jouer au Compte est Bon">
+          <span class="art" aria-hidden="true" style="--x:4.8276%;--y:48.6381%"></span>
           <div class="card-icon" aria-hidden="true">🎯</div>
           <h3 class="card-title">Le Compte est Bon</h3>
           <p class="card-desc">Combine les nombres comme une énigme pour atteindre le chiffre cible !</p>
@@ -692,6 +789,7 @@
                 data-icon="📐"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Géométrie CE2">
+          <span class="art" aria-hidden="true" style="--x:94.9425%;--y:48.6381%"></span>
           <div class="card-icon" aria-hidden="true">📐</div>
           <h3 class="card-title">Géométrie CE2</h3>
           <p class="card-desc">Figures, solides, sommets et angles droits : entraîne-toi à reconnaître les formes !</p>
@@ -704,8 +802,9 @@
                 data-icon="💡"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Maths Flash CE2">
+          <span class="art" aria-hidden="true" style="--x:4.8276%;--y:63.3685%"></span>
           <div class="card-icon" aria-hidden="true">💡</div>
-          <h3 class="card-title">Maths Flash CE2</h3>
+          <h3 class="card-title">Maths Flash</h3>
           <p class="card-desc">Découvre les astuces du +9, du +8 et du passage à la dizaine, puis entraîne-toi !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -716,6 +815,7 @@
                 data-icon="🎃"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Maths d'Halloween">
+          <span class="art" aria-hidden="true" style="--x:94.9425%;--y:63.3685%"></span>
           <div class="card-icon" aria-hidden="true">🎃</div>
           <h3 class="card-title">Maths d'Halloween</h3>
           <p class="card-desc">Complète les additions à trous, écris sur l'ardoise magique et gagne des bonbons !</p>
@@ -728,8 +828,9 @@
                 data-icon="🦉"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Soustraction Magique CE2">
+          <span class="art" aria-hidden="true" style="--x:4.8276%;--y:77.6543%"></span>
           <div class="card-icon" aria-hidden="true">🦉</div>
-          <h3 class="card-title">Soustraction Magique CE2</h3>
+          <h3 class="card-title">Soustraction Magique</h3>
           <p class="card-desc">Avec Archibald le hibou, apprends à soustraire en passant par la dizaine et relève des défis magiques !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -739,8 +840,9 @@
                 data-icon="🪄"
                 data-group="Niveau CE2"
                 aria-label="Jouer à Multiplications magiques CE2">
+          <span class="art" aria-hidden="true" style="--x:94.9425%;--y:77.6543%"></span>
           <div class="card-icon" aria-hidden="true">🪄</div>
-          <h3 class="card-title">Multiplications magiques CE2</h3>
+          <h3 class="card-title">Multiplications magiques</h3>
           <p class="card-desc">Pose tes multiplications en colonnes : retiens, décale avec un zéro et additionne pour réussir tes sortilèges !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -750,8 +852,9 @@
                 data-icon="⚗️"
                 data-group="Niveau CE2"
                 aria-label="Jouer au sortilège des moitiés">
+          <span class="art" aria-hidden="true" style="--x:4.8276%;--y:91.4953%"></span>
           <div class="card-icon" aria-hidden="true">⚗️</div>
-          <h3 class="card-title">CM7 – Le sortilège des moitiés</h3>
+          <h3 class="card-title">CM7 · Le sortilège des moitiés</h3>
           <p class="card-desc">Partage les ingrédients magiques en deux, révise les moitiés de 2 à 40 et relève le défi de 60 secondes !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -761,8 +864,9 @@
                 data-icon="🦉"
                 data-group="Niveau CE2"
                 aria-label="Jouer à CM9 – Les Plumes de Lune">
+          <span class="art" aria-hidden="true" style="--x:94.9425%;--y:91.4953%"></span>
           <div class="card-icon" aria-hidden="true">🦉</div>
-          <h3 class="card-title">CM9 – Les Plumes de Lune</h3>
+          <h3 class="card-title">CM9 · Les Plumes de Lune</h3>
           <p class="card-desc">Soustrais des dizaines ou des centaines pour gagner des plumes d’or. Relève le défi de 15 calculs en 3 minutes !</p>
           <span class="btn">Jouer !</span>
         </button>
@@ -796,6 +900,7 @@
   </main>
 
   <footer>
+    <button class="classic" type="button">☀ Vue classique</button>
     <p>Fait avec 🛠️ par Papa</p>
   </footer>
 
@@ -804,7 +909,7 @@
       /* ============================================================
          1) GESTION DU THÈME
          ============================================================ */
-      const STORAGE_KEY = 'maths-portail-theme';
+      const STORAGE_KEY = 'maths-portail-theme-v2';
       const toggle = document.getElementById('theme-toggle');
       const switchLabel = document.getElementById('switch-label');
       const mainTitle = document.getElementById('main-title');
@@ -819,7 +924,7 @@
           favicon: "🚀"
         },
         magic: {
-          title: "🪄 L'École des Sorciers Maths ! ⚡",
+          title: "L’École des maths",
           subtitle: "Choisis ton sortilège et bats ton record !",
           switchLabel: "Thème Jour",
           favicon: "🪄"
@@ -850,9 +955,9 @@
         toggle.checked = (theme === 'magic');
       }
 
-      let savedTheme = 'day';
+      let savedTheme = 'magic';
       try {
-        savedTheme = localStorage.getItem(STORAGE_KEY) || 'day';
+        savedTheme = localStorage.getItem(STORAGE_KEY) === 'day' ? 'day' : 'magic';
       } catch (e) { /* localStorage indisponible */ }
       applyTheme(savedTheme);
 
@@ -890,6 +995,88 @@
       const openExternal = document.getElementById('open-external');
       const cards = document.querySelectorAll('.card[data-url]');
 
+      const byId = id => document.getElementById(id);
+      const resume = byId('continue');
+      const read = (key, fallback = '') => {
+        try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+      };
+      const save = (key, value) => {
+        try { localStorage.setItem(key, value); } catch { /* session seule */ }
+      };
+      const lastKey = 'ecole-dernier-jeu';
+      const last = read(lastKey);
+      let current = Array.from(cards).find(card => card.dataset.url === last);
+      let previousFocus, previousY;
+      function showAdventure() {
+        const name = byId('adventure');
+        name.textContent = current.dataset.title.replace(/^CM\d+ – | CE2$/g, '');
+        name.classList.toggle('long', name.textContent.length > 19);
+        byId('prompt').textContent = 'Dernière aventure';
+        resume.textContent = '▶ Continuer';
+        resume.setAttribute('aria-label', 'Continuer avec ' + name.textContent);
+      }
+      if (current) showAdventure();
+      else current = cards[cards.length - 1];
+      resume.addEventListener('click', () => current.click());
+
+      // Un bonus par jeu et par date locale. CM9 conserve son propre solde.
+      const visits = new Map();
+      const visitKey = card => 'ecole-plumes:' + new URL(card.dataset.url, location.href).pathname;
+      function today() { return new Date().toLocaleDateString('sv-SE'); }
+      function visit(card) {
+        const key = visitKey(card);
+        try {
+          const value = JSON.parse(read(key, 'null')) || visits.get(key);
+          if (value && Number.isSafeInteger(value.total) && value.total >= 0) return value;
+        } catch { /* données illisibles */ }
+        return {date: '', total: 0};
+      }
+      function refresh() {
+        let total = 0, daily = 0, bonus = 0;
+        const date = today();
+        cards.forEach(card => {
+          const value = visit(card);
+          total += value.total;
+          if (value.date === date) daily++;
+        });
+        try {
+          const count = JSON.parse(read('plumes-de-lune-v1', '{}')).total;
+          if (Number.isSafeInteger(count) && count > 0) bonus = count;
+        } catch { /* CM9 sans sauvegarde */ }
+        byId('feathers').textContent = total + bonus;
+        document.querySelector('.loot').setAttribute('aria-label', 'Mes plumes d’or, ' + (total + bonus));
+        byId('daily').textContent = 'Aujourd’hui · ' + daily + ' / ' + cards.length + ' jeux';
+        byId('bonus').textContent = 'Total des jeux · ' + total + '  ✦  CM9 · ' + bonus;
+      }
+      function earn(event) {
+        if (!event.isTrusted || !gameView.classList.contains('is-active')) return;
+        const value = visit(current), date = today();
+        if (value.date === date) return;
+        const next = {date, total: value.total + 1};
+        visits.set(visitKey(current), next);
+        save(visitKey(current), JSON.stringify(next));
+        refresh();
+      }
+      gameFrame.addEventListener('load', () => {
+        try {
+          const doc = gameFrame.contentDocument;
+          if (!doc || doc.URL === 'about:blank') return;
+          doc.addEventListener('pointerdown', earn, true);
+          doc.addEventListener('keydown', earn, true);
+        } catch { /* jeu externe */ }
+      });
+      window.addEventListener('storage', refresh);
+      window.addEventListener('pageshow', refresh);
+      document.querySelector('.loot').addEventListener('click', () => {
+        refresh();
+        byId('rewards').showModal();
+      });
+      document.querySelector('.classic').addEventListener('click', () => {
+        toggle.click();
+        window.scrollTo(0, 0);
+      });
+      refresh();
+
       function openGame(url, title, icon) {
         gameViewTitle.textContent = title;
         gameViewIcon.textContent = icon;
@@ -898,6 +1085,7 @@
 
         document.body.classList.add('is-playing');
         gameView.classList.add('is-active');
+        backBtn.focus({preventScroll:true});
 
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -906,10 +1094,18 @@
         document.body.classList.remove('is-playing');
         gameView.classList.remove('is-active');
         gameFrame.src = 'about:blank';
+        refresh();
+        previousFocus?.focus({preventScroll:true});
+        window.scrollTo(0, previousY || 0);
       }
 
       cards.forEach(card => {
         card.addEventListener('click', () => {
+          previousFocus = document.activeElement === resume ? resume : card;
+          previousY = window.scrollY;
+          current = card;
+          save(lastKey, card.dataset.url);
+          showAdventure();
           trackGame(card.dataset.title);
           openGame(
             card.dataset.url,
